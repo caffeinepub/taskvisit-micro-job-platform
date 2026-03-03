@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a website similar to https://ads20.com/.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal modern wordmark logo, bold geometric type, dark-on-light variant (ads20-like-logo-light.dim_800x220.png)\n- Minimal modern wordmark logo, bold geometric type, light-on-dark variant (ads20-like-logo-dark.dim_800x220.png)\n- Abstract ad-tech hero illustration with clean shapes and subtle gradients (hero-illustration.dim_1600x900.png)\n- Set of 6 simple line icons with consistent stroke and style (icons-set.dim_1024x1024.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-marketing-website-that-closely-matches-the-structure-content-sections-and-interaction-patterns-of-https-ads20-com-public-facing-pages-including-a-top-navigation-a-prominent-hero-section-with-primary-secondary-calls-to-action-multiple-informational-sections-e-g-features-benefits-how-it-works-stats-social-proof-testimonials-faq-and-a-footer-with-standard-link-groups",
+      "title": "Create a responsive marketing website that closely matches the structure, content sections, and interaction patterns of https://ads20.com/ (public-facing pages), including a top navigation, a prominent hero section with primary/secondary calls-to-action, multiple informational sections (e.g., features/benefits, how it works, stats/social proof, testimonials, FAQ), and a footer with standard link groups.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-site-navigation-and-routing-for-core-public-pages-modeled-after-https-ads20-com-at-minimum-home-about-company-faq-and-contact",
+      "title": "Implement site navigation and routing for core public pages modeled after https://ads20.com/ (at minimum: Home, About/Company, FAQ, and Contact).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-form-name-email-message-that-validates-inputs-on-the-client-and-submits-to-the-backend-show-clear-success-and-error-states-in-english",
+      "title": "Add a Contact form (name, email, message) that validates inputs on the client and submits to the backend; show clear success and error states in English.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-visual-theme-across-the-site-colors-typography-spacing-cards-buttons-section-rhythm-inspired-by-modern-ad-tech-landing-pages-using-a-distinct-style-that-is-not-the-default-template-and-does-not-use-a-blue-purple-palette",
+      "title": "Define and apply a coherent visual theme across the site (colors, typography, spacing, cards/buttons, section rhythm) inspired by modern ad-tech landing pages, using a distinct style that is not the default template and does not use a blue+purple palette.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-brand-marketing-imagery-and-wire-it-into-the-ui-as-local-assets-under-frontend-public-assets-generated-do-not-serve-images-from-the-backend",
+      "title": "Add generated static brand/marketing imagery and wire it into the UI as local assets under frontend/public/assets/generated (do not serve images from the backend).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website similar in design and functionality to https://ads20.com/",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Backend: add APIs to create and list contact submissions (for basic verification/testing), storing entries in stable state with timestamps.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Marketing website modeled after ads20.com",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

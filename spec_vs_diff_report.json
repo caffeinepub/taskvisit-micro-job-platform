@@ -1,0 +1,100 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T20:13:56.308Z",
+  "summary": "Diff adds a TanStack Router-based marketing site shell (TopNav, Footer, Home/About/FAQ/Contact pages) with multi-section components (Hero, Features, HowItWorks, Stats, Testimonials, FAQ, Final CTA) and a contact form hook that submits to backend. Backend adds a contact submission API but stores data in non-stable in-memory Maps and also introduces unrequested access control + user profile management.",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "Persist contact submissions in stable state with upgrade-safe patterns (stable storage), including timestamps.",
+      "reason": "Backend stores submissions and nextId in non-stable variables (Map + var), with no stable variables or preupgrade/postupgrade handling shown, so persistence across upgrades/reloads is not evidenced.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Provide generated static brand/marketing imagery assets under frontend/public/assets/generated, including the 6-icon set image.",
+      "reason": "UI references generated image paths, but the diff summary does not include evidence that the required images (especially the icons set) were added under frontend/public/assets/generated; some added files were omitted/truncated from the summary so this cannot be confirmed.",
+      "evidence": [
+        "frontend/src/components/marketing/TopNav.tsx",
+        "frontend/src/components/marketing/Footer.tsx",
+        "frontend/src/components/marketing/sections/HeroSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Homepage renders a complete multi-section landing page with sticky/top navigation and footer; primary CTAs in hero and at least one additional section; sections composed as reusable components.",
+      "reason": "While the section components and sticky TopNav/Footer exist, the HomePage implementation that composes them is not shown in the provided diff summary, so the homepage composition/CTA presence cannot be verified from the evidence provided.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/marketing/sections/HeroSection.tsx",
+        "frontend/src/components/marketing/sections/FinalCtaSection.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile management APIs (get/save user profiles) with authorization checks.",
+      "reason": "Not requested in any REQ; BuildRequest is for a public marketing site + contact submissions only.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Admin/role-based access control system (AccessControl state, MixinAuthorization, admin token initialization via secret URL param).",
+      "reason": "Not requested; also introduces extra security/authorization mechanics beyond the specified contact form + basic create/list APIs.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Additional admin-only contact submission lookup APIs (getSubmissionById, getAllSubmissionsByEmail) beyond create/list requirement.",
+      "reason": "REQ-4 only asks for create and list APIs for verification/testing; these extra query endpoints were not requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Internet Identity provider and identity-managed actor creation for the marketing site.",
+      "reason": "Authentication was not requested for public marketing pages/contact form; BuildRequest non-goals mention avoiding third-party auth providers but do not require adding II flows here.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/marketing/ContactForm.tsx",
+    "frontend/src/components/marketing/Footer.tsx",
+    "frontend/src/components/marketing/TopNav.tsx",
+    "frontend/src/components/marketing/sections/FaqSection.tsx",
+    "frontend/src/components/marketing/sections/FeaturesSection.tsx",
+    "frontend/src/components/marketing/sections/FinalCtaSection.tsx",
+    "frontend/src/components/marketing/sections/HeroSection.tsx",
+    "frontend/src/components/marketing/sections/HowItWorksSection.tsx",
+    "frontend/src/components/marketing/sections/StatsSection.tsx",
+    "frontend/src/components/marketing/sections/TestimonialsSection.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useSubmitContactForm.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AboutPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/FaqPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

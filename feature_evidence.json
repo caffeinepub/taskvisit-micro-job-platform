@@ -1,0 +1,124 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-marketing-website-that-closely-matches-the-structure-content-sections-and-interaction-patterns-of-https-ads20-com-public-facing-pages-including-a-top-navigation-a-prominent-hero-section-with-primary-secondary-calls-to-action-multiple-informational-sections-e-g-features-benefits-how-it-works-stats-social-proof-testimonials-faq-and-a-footer-with-standard-link-groups",
+      "featureTitle": "Create a responsive marketing website that closely matches the structure, content sections, and interaction patterns of https://ads20.com/ (public-facing pages), including a top navigation, a prominent hero section with primary/secondary calls-to-action, multiple informational sections (e.g., features/benefits, how it works, stats/social proof, testimonials, FAQ), and a footer with standard link groups.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/marketing/Footer.tsx",
+        "frontend/src/components/marketing/TopNav.tsx",
+        "frontend/src/components/marketing/sections/FaqSection.tsx",
+        "frontend/src/components/marketing/sections/FeaturesSection.tsx",
+        "frontend/src/components/marketing/sections/FinalCtaSection.tsx",
+        "frontend/src/components/marketing/sections/HeroSection.tsx",
+        "frontend/src/components/marketing/sections/HowItWorksSection.tsx",
+        "frontend/src/components/marketing/sections/StatsSection.tsx",
+        "frontend/src/components/marketing/sections/TestimonialsSection.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-site-navigation-and-routing-for-core-public-pages-modeled-after-https-ads20-com-at-minimum-home-about-company-faq-and-contact",
+      "featureTitle": "Implement site navigation and routing for core public pages modeled after https://ads20.com/ (at minimum: Home, About/Company, FAQ, and Contact).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/marketing/Footer.tsx",
+        "frontend/src/components/marketing/TopNav.tsx",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/FaqPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-contact-form-name-email-message-that-validates-inputs-on-the-client-and-submits-to-the-backend-show-clear-success-and-error-states-in-english",
+      "featureTitle": "Add a Contact form (name, email, message) that validates inputs on the client and submits to the backend; show clear success and error states in English.",
+      "files": [
+        "frontend/src/components/marketing/ContactForm.tsx",
+        "frontend/src/hooks/useSubmitContactForm.ts",
+        "frontend/src/pages/ContactPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-apply-a-coherent-visual-theme-across-the-site-colors-typography-spacing-cards-buttons-section-rhythm-inspired-by-modern-ad-tech-landing-pages-using-a-distinct-style-that-is-not-the-default-template-and-does-not-use-a-blue-purple-palette",
+      "featureTitle": "Define and apply a coherent visual theme across the site (colors, typography, spacing, cards/buttons, section rhythm) inspired by modern ad-tech landing pages, using a distinct style that is not the default template and does not use a blue+purple palette.",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/components/marketing/Footer.tsx",
+        "frontend/src/components/marketing/TopNav.tsx",
+        "frontend/src/components/marketing/sections/FeaturesSection.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-brand-marketing-imagery-and-wire-it-into-the-ui-as-local-assets-under-frontend-public-assets-generated-do-not-serve-images-from-the-backend",
+      "featureTitle": "Add generated static brand/marketing imagery and wire it into the UI as local assets under frontend/public/assets/generated (do not serve images from the backend).",
+      "files": [
+        "frontend/src/components/marketing/Footer.tsx",
+        "frontend/src/components/marketing/TopNav.tsx",
+        "frontend/src/components/marketing/sections/FeaturesSection.tsx",
+        "frontend/src/components/marketing/sections/HeroSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

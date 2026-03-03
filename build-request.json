@@ -1,0 +1,149 @@
+{
+  "kind": "build_request",
+  "title": "Marketing website modeled after ads20.com",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive marketing website that closely matches the structure, content sections, and interaction patterns of https://ads20.com/ (public-facing pages), including a top navigation, a prominent hero section with primary/secondary calls-to-action, multiple informational sections (e.g., features/benefits, how it works, stats/social proof, testimonials, FAQ), and a footer with standard link groups.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "make a website like this https://ads20.com/"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage renders a complete multi-section landing page with a sticky/top navigation and footer",
+        "Layout is responsive and remains usable on mobile, tablet, and desktop breakpoints",
+        "Primary CTAs are present in the hero and at least one additional section and use consistent button styling",
+        "All sections are implemented as reusable React components (not one monolithic file)"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement site navigation and routing for core public pages modeled after https://ads20.com/ (at minimum: Home, About/Company, FAQ, and Contact).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "make a website like this https://ads20.com/"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigation links route to distinct pages (or clearly defined anchored sections where appropriate) without full page reload",
+        "Active route styling is visible in the navigation",
+        "Contact page is reachable from the nav and/or footer"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a Contact form (name, email, message) that validates inputs on the client and submits to the backend; show clear success and error states in English.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "make a website like this https://ads20.com/"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Client-side validation prevents empty required fields and invalid email format",
+        "On successful submit, the UI shows an English confirmation message and clears the form",
+        "On backend failure, the UI shows an English error message and preserves user input",
+        "Submissions are persisted in the Motoko canister so they remain after refresh/reload"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Backend: add APIs to create and list contact submissions (for basic verification/testing), storing entries in stable state with timestamps.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "make a website like this https://ads20.com/"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A backend update method accepts name/email/message and stores a new submission with a timestamp",
+        "A backend query method returns a list of submissions (most recent first or with documented ordering)",
+        "Data persists across canister upgrade-safe patterns (use stable storage)"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Define and apply a coherent visual theme across the site (colors, typography, spacing, cards/buttons, section rhythm) inspired by modern ad-tech landing pages, using a distinct style that is not the default template and does not use a blue+purple palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "make a website like this https://ads20.com/"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Typography scale and spacing are consistent across all pages/sections",
+        "Buttons, cards, badges, and section headers share a consistent design language",
+        "Color palette avoids blue+purple as the primary branding combination",
+        "Theme is applied consistently on all implemented pages"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add generated static brand/marketing imagery and wire it into the UI as local assets under frontend/public/assets/generated (do not serve images from the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "make a website like this https://ads20.com/"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Images listed in imageRequirements.required exist under frontend/public/assets/generated",
+        "Hero and at least one additional section display the generated images without layout shift issues",
+        "Images are referenced via static paths (not fetched from backend)"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo; do not introduce additional backend services",
+    "Do not edit files under frontend/src/components/ui or the immutable hook paths listed by the system; compose them from outside instead",
+    "Use English for all user-facing text"
+  ],
+  "nonGoals": [
+    "Implementing a full authenticated advertiser/publisher dashboard",
+    "Third-party authentication providers (only Internet Identity is supported)",
+    "Payments, subscriptions, or Stripe billing flows",
+    "Real-time features (websockets/chat/notifications)",
+    "Integrations with external CRMs, email providers, or ad network APIs unless explicitly provided later"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal modern wordmark logo, bold geometric type, dark-on-light variant (ads20-like-logo-light.dim_800x220.png)",
+      "Minimal modern wordmark logo, bold geometric type, light-on-dark variant (ads20-like-logo-dark.dim_800x220.png)",
+      "Abstract ad-tech hero illustration with clean shapes and subtle gradients (hero-illustration.dim_1600x900.png)",
+      "Set of 6 simple line icons with consistent stroke and style (icons-set.dim_1024x1024.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

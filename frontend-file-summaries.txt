@@ -1,0 +1,20 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with routes for Home, About, FAQ, and Contact pages, wrapped in a Layout component with TopNav and Footer.",
+  "frontend/src/pages/HomePage.tsx": "Landing page that composes all marketing sections (Hero, Features, How It Works, Stats, Testimonials, FAQ, Final CTA) into a cohesive homepage.",
+  "frontend/src/pages/AboutPage.tsx": "About/Company page showcasing mission, values, and core capabilities with icon cards and structured content sections.",
+  "frontend/src/pages/FaqPage.tsx": "Dedicated FAQ page with accordion component displaying common questions and answers, plus a CTA section to contact.",
+  "frontend/src/pages/ContactPage.tsx": "Contact page featuring trust indicators and the ContactForm component for user inquiries.",
+  "frontend/src/components/marketing/TopNav.tsx": "Sticky navigation header with logo, desktop/mobile navigation links, active route styling, and CTA button using Sheet for mobile drawer.",
+  "frontend/src/components/marketing/Footer.tsx": "Marketing footer with logo, link groups (Company, Product, Resources, Legal), and attribution with caffeine.ai link.",
+  "frontend/src/components/marketing/ContactForm.tsx": "Contact form component with client-side validation, success/error states, and backend submission using the useSubmitContactForm hook.",
+  "frontend/src/components/marketing/sections/HeroSection.tsx": "Hero section with headline, subheadline, dual CTAs, inline stats, and hero illustration image with decorative elements.",
+  "frontend/src/components/marketing/sections/FeaturesSection.tsx": "Features section displaying six feature cards with icons, badges, titles, and descriptions in a responsive grid.",
+  "frontend/src/components/marketing/sections/HowItWorksSection.tsx": "Four-step process section explaining how the platform works with numbered cards and visual flow indicators.",
+  "frontend/src/components/marketing/sections/StatsSection.tsx": "Social proof section displaying key metrics (impressions, satisfaction, ROI, campaigns) in a responsive grid.",
+  "frontend/src/components/marketing/sections/TestimonialsSection.tsx": "Testimonials section with three client quotes displayed in cards with avatars and role information.",
+  "frontend/src/components/marketing/sections/FaqSection.tsx": "FAQ accordion section embedded in the homepage with four common questions and answers.",
+  "frontend/src/components/marketing/sections/FinalCtaSection.tsx": "Bottom-of-page CTA section with large headline, dual buttons, and trust indicators encouraging user action.",
+  "frontend/src/hooks/useSubmitContactForm.ts": "React Query mutation hook for submitting contact form data to the backend submitContactForm method.",
+  "frontend/src/index.css": "Global styles with OKLCH color system using charcoal/ink base palette with teal accent (avoiding blue+purple), supporting both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with custom colors, shadows, font families (Inter), and design tokens for consistent spacing and styling."
+}

@@ -1,0 +1,230 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Ads20-inspired responsive marketing site (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a responsive multi-section landing page with sticky navigation, hero CTAs, reusable sections, and footer link groups modeled after ads20.com public pages.",
+      "acceptanceCriteria": [
+        "Homepage renders a complete multi-section landing page with a sticky/top navigation and footer",
+        "Layout is responsive and remains usable on mobile, tablet, and desktop breakpoints",
+        "Primary CTAs are present in the hero and at least one additional section and use consistent button styling",
+        "All sections are implemented as reusable React components (not one monolithic file)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main app shell that renders the marketing layout and routes, including shared TopNav + Footer and a Home page composed from reusable section components."
+        },
+        {
+          "path": "frontend/src/components/marketing/TopNav.tsx",
+          "operation": "create",
+          "description": "Implement a sticky/top navigation with responsive mobile behavior and CTA button styling consistent with the theme. Use shadcn-ui components (e.g., Button, Sheet) to support accessible nav and mobile drawer; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/Footer.tsx",
+          "operation": "create",
+          "description": "Create a marketing footer with standard link groups (Company, Product, Resources, Legal) and brand area, matching the landing-page structure and spacing rhythm."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create the prominent hero section with headline, subheadline, primary/secondary CTAs, and an illustration area wired to the generated hero image."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/FeaturesSection.tsx",
+          "operation": "create",
+          "description": "Create a features/benefits section with icon+copy cards. Use shadcn-ui components (e.g., Card, Badge) for consistent card styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/HowItWorksSection.tsx",
+          "operation": "create",
+          "description": "Create a 'How it works' section with step cards and concise interaction patterns (hover states, subtle motion via utility classes) aligned to the theme."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/StatsSection.tsx",
+          "operation": "create",
+          "description": "Create a stats/social-proof section (numbers + short descriptors) with responsive grid layout and consistent typography scale."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/TestimonialsSection.tsx",
+          "operation": "create",
+          "description": "Create a testimonials section with quotes in cards and consistent avatar/badge styling. Use shadcn-ui components (e.g., Card) to keep design consistent; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/FaqSection.tsx",
+          "operation": "create",
+          "description": "Create an FAQ section using an accordion interaction. Use shadcn-ui Accordion for accessible expand/collapse behavior; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/FinalCtaSection.tsx",
+          "operation": "create",
+          "description": "Create an additional CTA section (below fold) repeating the primary CTA with consistent button styling and supporting copy."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Compose the landing page from the reusable section components (Hero, Features, HowItWorks, Stats, Testimonials, FAQ, Final CTA) rather than a monolithic component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement client-side navigation and routing for core public pages: Home, About/Company, FAQ, Contact, with active link styling.",
+      "acceptanceCriteria": [
+        "Navigation links route to distinct pages (or clearly defined anchored sections where appropriate) without full page reload",
+        "Active route styling is visible in the navigation",
+        "Contact page is reachable from the nav and/or footer"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire up client-side routing for Home, About/Company, FAQ, and Contact pages (no full page reload), including layout wrapper usage and route registration."
+        },
+        {
+          "path": "frontend/src/components/marketing/TopNav.tsx",
+          "operation": "modify",
+          "description": "Add navigation links for Home, Company, FAQ, Contact using route-aware link components and visible active-route styling. Use shadcn-ui primitives where helpful (e.g., Button); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/Footer.tsx",
+          "operation": "modify",
+          "description": "Ensure footer link groups include a working Contact link and relevant internal navigation to the routed pages."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "create",
+          "description": "Create the About/Company page modeled after modern ad-tech landing content sections (mission, values, positioning) with consistent theme styling."
+        },
+        {
+          "path": "frontend/src/pages/FaqPage.tsx",
+          "operation": "create",
+          "description": "Create a dedicated FAQ page that can share/reuse the FAQ accordion component from the homepage to keep interactions consistent."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Create a Contact page containing the contact form component plus supporting copy and trust indicators (e.g., response time)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add a client-validated contact form that submits to the backend and shows clear English success/error states while preserving input on failure.",
+      "acceptanceCriteria": [
+        "Client-side validation prevents empty required fields and invalid email format",
+        "On successful submit, the UI shows an English confirmation message and clears the form",
+        "On backend failure, the UI shows an English error message and preserves user input",
+        "Submissions are persisted in the Motoko canister so they remain after refresh/reload"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/ContactForm.tsx",
+          "operation": "create",
+          "description": "Implement the contact form (name, email, message) with client-side validation, submit/loading state, and English success/error banners. Use shadcn-ui input/form-adjacent components (e.g., Input, Textarea, Button, Alert) by composing them (do not edit ui components); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitContactForm.ts",
+          "operation": "create",
+          "description": "Create a small hook that uses useActor() to call the backend capability submitContactForm and returns mutation state (loading/success/error) suitable for the ContactForm UI."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Wire the ContactForm into the Contact page and ensure success/error states are clearly visible and accessible."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Define and apply a coherent modern ad-tech visual theme across the site (not default, and not a blue+purple primary palette).",
+      "acceptanceCriteria": [
+        "Typography scale and spacing are consistent across all pages/sections",
+        "Buttons, cards, badges, and section headers share a consistent design language",
+        "Color palette avoids blue+purple as the primary branding combination",
+        "Theme is applied consistently on all implemented pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Adjust global CSS variables and base styles to establish a distinct theme (e.g., charcoal/ink + warm neutral + teal or green accent), ensuring the primary branding combination is not blue+purple and typography/spacing feel consistent site-wide."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens as needed for consistent section rhythm (spacing), typography scale, and reusable shadows/radii aligned to the new theme."
+        },
+        {
+          "path": "frontend/src/components/marketing/TopNav.tsx",
+          "operation": "modify",
+          "description": "Apply theme-consistent styling for navigation, buttons, and active states (including sticky behavior visuals). Use shadcn-ui Button for consistent CTA styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/FeaturesSection.tsx",
+          "operation": "modify",
+          "description": "Ensure feature cards/badges/headers use the same design language as other sections. Use shadcn-ui Card/Badge consistently; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/Footer.tsx",
+          "operation": "modify",
+          "description": "Apply theme-consistent footer styling (background, borders, typography, link hover states) to match the overall design system."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add and wire generated static brand/marketing images as local assets under frontend/public/assets/generated (no backend image serving).",
+      "acceptanceCriteria": [
+        "Images listed in imageRequirements.required exist under frontend/public/assets/generated",
+        "Hero and at least one additional section display the generated images without layout shift issues",
+        "Images are referenced via static paths (not fetched from backend)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/ads20-like-logo-light.dim_800x220.png",
+          "operation": "create",
+          "description": "Add the generated static asset to the workspace exactly at this path so it can be referenced by the UI."
+        },
+        {
+          "path": "frontend/public/assets/generated/ads20-like-logo-dark.dim_800x220.png",
+          "operation": "create",
+          "description": "Add the generated static asset to the workspace exactly at this path so it can be referenced by the UI."
+        },
+        {
+          "path": "frontend/public/assets/generated/hero-illustration.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated static asset to the workspace exactly at this path so it can be referenced by the UI."
+        },
+        {
+          "path": "frontend/public/assets/generated/icons-set.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated static asset to the workspace exactly at this path so it can be referenced by the UI."
+        },
+        {
+          "path": "frontend/src/components/marketing/TopNav.tsx",
+          "operation": "modify",
+          "description": "Wire the wordmark logo into the navigation (light/dark variant as appropriate) using static asset references from frontend/public/assets/generated (no backend fetching)."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Display frontend/public/assets/generated/hero-illustration.dim_1600x900.png in the hero with sizing that avoids layout shift (set explicit dimensions/aspect handling)."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/FeaturesSection.tsx",
+          "operation": "modify",
+          "description": "Use frontend/public/assets/generated/icons-set.dim_1024x1024.png (cropped/sliced via CSS background positioning or separate usage approach) to visually support at least one additional section beyond the hero, while maintaining consistent icon style and preventing layout shift."
+        },
+        {
+          "path": "frontend/src/components/marketing/Footer.tsx",
+          "operation": "modify",
+          "description": "Include a logo mark/wordmark in the footer using frontend/public/assets/generated/ads20-like-logo-dark.dim_800x220.png or frontend/public/assets/generated/ads20-like-logo-light.dim_800x220.png (as appropriate to footer styling), referenced as a static asset."
+        }
+      ]
+    }
+  ]
+}
