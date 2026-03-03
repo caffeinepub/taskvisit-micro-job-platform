@@ -1,14 +1,63 @@
-# Specification
+# TaskVisit Clone - Micro-Job Platform
 
-## Summary
-**Goal:** Build a responsive, modern marketing website modeled after ads20.com’s public-facing pages, with core routing, a themed design, and a working contact form backed by persistent storage.
+## Current State
+New project. No existing code.
 
-**Planned changes:**
-- Create a multi-section homepage with sticky/top navigation, hero (primary/secondary CTAs), reusable section components (features/benefits, how it works, stats/social proof, testimonials, FAQ), and a footer with standard link groups.
-- Implement client-side routing for core public pages: Home, About/Company, FAQ, and Contact, including active route styling.
-- Add a Contact form (name, email, message) with client-side validation and clear English success/error states.
-- Backend (single Motoko actor): add APIs to create and list contact submissions, storing entries with timestamps in stable state.
-- Define and apply a coherent visual theme (typography, spacing, buttons/cards) inspired by modern ad-tech landing pages, avoiding a blue+purple primary palette.
-- Add generated static brand/marketing imagery as local assets under `frontend/public/assets/generated` and render them in the hero and at least one additional section.
+## Requested Changes (Diff)
 
-**User-visible outcome:** Visitors can browse a polished, responsive marketing site with multiple landing-page sections and routed pages, and can submit the contact form to reliably save messages and see confirmation or errors.
+### Add
+- Full micro-job/freelance platform modeled after taskvisit.com
+- Landing/home page with hero section, live task stream, stats counter, how-it-works, CTA
+- Login page (email + password, remember me, forgot password link)
+- Register page (name, email, password, referral code optional)
+- User dashboard (wallet balance, available tasks, completed tasks, earnings)
+- Task listing page (browse and filter micro-tasks)
+- Task detail / submit proof page
+- Referral program page (referral link, referral stats)
+- Wallet/withdrawal page (balance, withdrawal history)
+- Admin panel basics (post tasks, view users)
+- Navigation with sticky header, mobile hamburger modal
+- Footer with company/services/support columns and social links
+
+### Modify
+N/A
+
+### Remove
+N/A
+
+## Implementation Plan
+
+### Backend (Motoko)
+1. User model: id, name, email, passwordHash, role (user/admin), walletBalance, referralCode, referredBy, joinDate
+2. Task model: id, title, description, reward, maxWorkers, completedCount, status (active/closed), postedBy, category
+3. Submission model: id, taskId, userId, proofText, status (pending/approved/rejected), submittedAt
+4. Referral model: userId, referredUsers[], totalEarned
+5. Withdrawal model: id, userId, amount, method, status, requestedAt
+
+### API Endpoints
+- register(name, email, password, referralCode?) -> Result
+- login(email, password) -> Result<SessionToken>
+- getProfile() -> User
+- listTasks() -> [Task]
+- getTask(taskId) -> Task
+- submitTask(taskId, proof) -> Result
+- getMySubmissions() -> [Submission]
+- getWalletBalance() -> Float
+- requestWithdrawal(amount, method) -> Result
+- getReferralInfo() -> ReferralInfo
+- adminPostTask(title, description, reward, maxWorkers) -> Result (admin only)
+- adminListUsers() -> [User] (admin only)
+- adminApproveSubmission(submissionId) -> Result (admin only)
+- getStats() -> { totalUsers, totalTasks, totalDone, totalPaid }
+
+### Frontend Pages
+1. Home/Landing - hero, stats bar, live task stream cards, how-it-works, CTA section
+2. Login - centered card, email/password form
+3. Register - name, email, password, optional referral code
+4. Dashboard - greeting, wallet card, task stats cards, recent tasks table
+5. Tasks - grid/list of active tasks with category filter
+6. Task Detail - description, reward, worker count, submit proof form
+7. Referral - referral link share, stats (invited, earned)
+8. Wallet - balance display, withdrawal form (amount, method selector), history table
+9. Navigation - sticky header with logo, nav links, login/register buttons; mobile modal
+10. Footer - 4-column layout with social icons
